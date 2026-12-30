@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "foo.starred.konfig.mixin.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontManagerMixin",
+    "HudMixin",
+    "WindowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

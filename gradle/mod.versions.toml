@@ -1,0 +1,6 @@
+[versions]
+id = "konfig"
+name = "Konfig"
+version = "2026.12.2"
+group = "foo.starred"
+tweaker = "konfig.accesswidener"

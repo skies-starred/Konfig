@@ -1,0 +1,87 @@
+package foo.starred.konfig.dsl.builder.impl.sound
+
+import foo.starred.konfig.dsl.builder.impl.config.KonfigMainBuilder
+import foo.starred.konfig.dsl.builder.impl.group.KonfigGroupBuilder
+import foo.starred.kontext.abstraction.client.extension.mainThread
+import foo.starred.kontext.abstraction.sound.MinecraftSound
+import net.minecraft.resources.Identifier
+import net.minecraft.sounds.SoundEvent
+import kotlin.properties.ReadOnlyProperty
+import kotlin.reflect.KProperty
+
+class KonfigSoundOption(
+    val builder: KonfigMainBuilder,
+    val name: String,
+    private val sound0: String,
+    private val enabled0: Boolean = true,
+    private val pitch0: Float = 1f,
+    private val volume0: Float = 1f,
+    parent: String? = null
+) : ReadOnlyProperty<Any?, KonfigSoundOption> {
+    private val group = KonfigGroupBuilder(builder, name, parent0 = parent)
+
+    var enabled: Boolean = enabled0
+        private set
+
+    var id: String = sound0
+        private set
+
+    var event: SoundEvent? = MinecraftSound.tryCreate(sound0)
+        private set
+
+    var pitch: Float = pitch0
+        private set
+
+    var volume: Float = volume0
+        private set
+
+    val sound: SoundEvent
+        get() = event ?: fallback
+
+    fun play(volume0: Float = volume, pitch0: Float = pitch) {
+        if (!enabled) return
+
+        mainThread {
+            MinecraftSound.play(sound, volume0, pitch0)
+        }
+    }
+
+    operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): ReadOnlyProperty<Any?, KonfigSoundOption> {
+        val handle = group.provideDelegate(thisRef, property).getValue(thisRef, property)
+        val key = handle.key
+        val konfig = builder.konfig
+
+        handle.switch("Enabled", enabled0).unique("${property.name}.enabled")
+        handle.input("Sound ID", sound0).unique("${property.name}.sound")
+        handle.slider("Pitch", pitch0.toDouble(), 0.0, 2.0, double = true).unique("${property.name}.pitch")
+        handle.slider("Volume", volume0.toDouble(), 0.0, 1.0, double = true).unique("${property.name}.volume")
+
+        konfig.observe("$key.enabled") {
+            enabled = it as? Boolean ?: enabled0
+        }
+
+        konfig.observe("$key.sound") {
+            val sound = it as? String ?: sound0
+            id = sound
+            event = MinecraftSound.tryCreate(sound)
+        }
+
+        konfig.observe("$key.pitch") {
+            pitch = (it as? Number)?.toFloat() ?: pitch0
+        }
+
+        konfig.observe("$key.volume") {
+            volume = (it as? Number)?.toFloat() ?: volume0
+        }
+
+        return this
+    }
+
+    override fun getValue(thisRef: Any?, property: KProperty<*>): KonfigSoundOption {
+        return this
+    }
+
+    companion object {
+        private val fallback = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.cat.purr"))
+    }
+}
