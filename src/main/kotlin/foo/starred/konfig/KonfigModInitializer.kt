@@ -15,7 +15,7 @@ object KonfigModInitializer : ClientModInitializer {
     }
 
     object Data {
-        const val version: String = /*$ mod_version*/ "2026.12.2"
+        const val version: String = /*$ mod_version*/ "2026.12.3"
         const val name: String = /*$ mod_name*/ "Konfig"
         const val id: String = /*$ mod_id*/ "konfig"
     }

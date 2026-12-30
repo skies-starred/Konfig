@@ -11,6 +11,6 @@ dependencies {
     implementation("foo.starred:konfig:<version>+<minecraft>")
 }
 ```
-Latest Konfig version: `2026.12.2`
+Latest Konfig version: `2026.12.3`
 \
 Minecraft versions:  `26.2`, `26.3`, `26.4`
