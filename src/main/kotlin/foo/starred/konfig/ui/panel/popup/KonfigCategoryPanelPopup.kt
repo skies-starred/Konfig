@@ -44,7 +44,6 @@ import foo.starred.konfig.ui.element.text.variables.KonfigVariablesElement
 import foo.starred.konfig.ui.element.toggle.KonfigSwitchElement
 import foo.starred.kontext.api.text.parser.impl.parse
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import kotlin.math.min
 import kotlin.time.Duration.Companion.milliseconds
 
 class KonfigCategoryPanelPopup(
@@ -169,7 +168,6 @@ class KonfigCategoryPanelPopup(
 
         val scroll = scrollable {
             position = FixedPositionConstraint(0f, 0f)
-            radius = CascadeGeometricRadius(0f, 0f, 5f, 5f)
             size = object : ISizeConstraint {
                 override fun _width(element: IPrimitiveElement<*>, parent: IPrimitiveElement<*>): Float {
                     return 280f

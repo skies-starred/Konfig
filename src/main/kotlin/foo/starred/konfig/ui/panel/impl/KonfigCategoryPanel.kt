@@ -113,7 +113,6 @@ class KonfigCategoryPanel(
 
         val scroll = PanelScrollable().apply {
             position = FixedPositionConstraint(0f, 0f)
-            radius = CascadeGeometricRadius(0f, 0f, 3f, 3f)
             size = object : ISizeConstraint {
                 override fun _width(element: IPrimitiveElement<*>, parent: IPrimitiveElement<*>): Float {
                     return 150f
